@@ -41,6 +41,12 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Shipment> Shipments => Set<Shipment>();
 
+    public DbSet<StoredFile> StoredFiles => Set<StoredFile>();
+
+    public DbSet<Certificate> Certificates => Set<Certificate>();
+
+    public DbSet<SupportingDocument> SupportingDocuments => Set<SupportingDocument>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -418,6 +424,52 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasIndex(s => new { s.ProductId, s.ShippedDate });
+        });
+
+        builder.Entity<StoredFile>(entity =>
+        {
+            entity.HasKey(f => f.Id);
+
+            entity.Property(f => f.OriginalName).HasMaxLength(255).IsRequired();
+            entity.Property(f => f.StoredName).HasMaxLength(255).IsRequired();
+            entity.Property(f => f.ContentType).HasMaxLength(100).IsRequired();
+            entity.Property(f => f.UploadedBy).HasMaxLength(128).IsRequired();
+            entity.Property(f => f.Sha256).HasMaxLength(64).IsRequired();
+
+            entity.HasIndex(f => f.StoredName).IsUnique();
+        });
+
+        builder.Entity<Certificate>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+
+            entity.Property(c => c.CertType).HasConversion<string>().HasMaxLength(40).IsRequired();
+            entity.Property(c => c.CertificateNo).HasMaxLength(120).IsRequired();
+            entity.Property(c => c.Issuer).HasMaxLength(200).IsRequired();
+            entity.Property(c => c.VerificationStatus).HasConversion<string>().HasMaxLength(30).IsRequired();
+            entity.Property(c => c.VerificationNotes).HasMaxLength(1000);
+            entity.Property(c => c.VerifiedByUserId).HasMaxLength(128);
+
+            entity.HasOne(c => c.Organization).WithMany().HasForeignKey(c => c.OrganizationId).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(c => c.Product).WithMany().HasForeignKey(c => c.ProductId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(c => c.Batch).WithMany().HasForeignKey(c => c.BatchId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(c => c.Material).WithMany().HasForeignKey(c => c.MaterialId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(c => c.File).WithMany().HasForeignKey(c => c.FileId).OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasIndex(c => new { c.CertificateNo, c.Issuer }).IsUnique();
+            entity.HasIndex(c => c.ExpiryDate);
+        });
+
+        builder.Entity<SupportingDocument>(entity =>
+        {
+            entity.HasKey(d => d.Id);
+
+            entity.Property(d => d.Description).HasMaxLength(500).IsRequired();
+
+            entity.HasOne(d => d.Organization).WithMany().HasForeignKey(d => d.OrganizationId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(d => d.Product).WithMany().HasForeignKey(d => d.ProductId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(d => d.Batch).WithMany().HasForeignKey(d => d.BatchId).OnDelete(DeleteBehavior.SetNull);
+            entity.HasOne(d => d.File).WithMany().HasForeignKey(d => d.FileId).OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

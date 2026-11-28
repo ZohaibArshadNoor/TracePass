@@ -215,6 +215,14 @@ builder.Services.AddScoped<
     TracePass.Application.Traceability.ITraceabilityService,
     TracePass.Infrastructure.Services.TraceabilityService>();
 
+builder.Services.AddSingleton<
+    TracePass.Application.Certificates.IFileStorage,
+    TracePass.Infrastructure.Services.LocalFileStorage>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Certificates.ICertificateService,
+    TracePass.Infrastructure.Services.CertificateService>();
+
 builder.Services.AddValidatorsFromAssemblyContaining<
     OrganizationValidator>();
 
