@@ -76,6 +76,13 @@ public class PublicPassportService : IPublicPassportService
             .Select(r => (DateTimeOffset?)r.ReviewedAt)
             .FirstOrDefaultAsync(cancellationToken);
 
+        var openRecall = await _dbContext.Recalls
+            .AsNoTracking()
+            .Where(r => r.ProductId == product.Id && r.Status == RecallStatus.Open)
+            .OrderByDescending(r => r.InitiatedAt)
+            .Select(r => new { r.RecallCode, r.Reason })
+            .FirstOrDefaultAsync(cancellationToken);
+
         return new PublicPassportDto
         {
             PassportCode = product.PassportCode,
@@ -89,8 +96,8 @@ public class PublicPassportService : IPublicPassportService
             ComplianceStatus = product.ComplianceStatus,
             VerifiedOn = verifiedOn ?? product.PublishedAt,
             PublishedAt = product.PublishedAt,
-            IsRecalled = false,
-            RecallReason = null,
+            IsRecalled = openRecall is not null,
+            RecallReason = openRecall is null ? null : $"{openRecall.RecallCode}: {openRecall.Reason}",
             Composition = product.Materials
                 .OrderByDescending(m => m.Percentage)
                 .Select(m => new PublicCompositionItemDto

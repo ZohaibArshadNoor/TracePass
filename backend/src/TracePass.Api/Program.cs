@@ -248,6 +248,34 @@ builder.Services.AddScoped<
     TracePass.Application.Public.IPublicPassportService,
     TracePass.Infrastructure.Services.PublicPassportService>();
 
+builder.Services.AddScoped<
+    TracePass.Application.AuditLogs.IAuditLogQueryService,
+    TracePass.Infrastructure.Services.AuditLogQueryService>();
+
+builder.Services.AddSingleton<
+    TracePass.Application.Operations.IEmailSender,
+    TracePass.Infrastructure.Services.SmtpEmailSender>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Operations.INotificationService,
+    TracePass.Infrastructure.Services.NotificationService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Operations.IRecallService,
+    TracePass.Infrastructure.Services.RecallService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Operations.IIncidentService,
+    TracePass.Infrastructure.Services.IncidentService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Operations.IDashboardService,
+    TracePass.Infrastructure.Services.DashboardService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Operations.IPdfReportService,
+    TracePass.Infrastructure.Services.PdfReportService>();
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -273,6 +301,20 @@ builder.Services.AddValidatorsFromAssemblyContaining<
     TracePass.Application.Suppliers.UpdateSupplierProfileValidator>();
 
 builder.Services.AddHttpContextAccessor();
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+    {
+        policy.WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
 
 builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
@@ -316,6 +358,8 @@ else
 }
 
 app.UseMiddleware<TracePass.Api.Middleware.ExceptionHandlingMiddleware>();
+
+app.UseCors("Frontend");
 
 app.UseRateLimiter();
 

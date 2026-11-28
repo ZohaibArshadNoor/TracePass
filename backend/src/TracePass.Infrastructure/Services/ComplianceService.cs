@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using TracePass.Application.AuditLogs;
 using TracePass.Application.Common.Interfaces;
 using TracePass.Application.Compliance;
+using TracePass.Application.Operations;
 using TracePass.Domain.Entities;
 using TracePass.Domain.Exceptions;
 using TracePass.Domain.Rules;
@@ -15,17 +16,20 @@ public class ComplianceService : IComplianceService
     private readonly ApplicationDbContext _dbContext;
     private readonly ICurrentUser _currentUser;
     private readonly IAuditLogService _auditLogService;
+    private readonly INotificationService _notificationService;
     private readonly IReadOnlyDictionary<string, IRuleEvaluator> _evaluatorsByType;
 
     public ComplianceService(
         ApplicationDbContext dbContext,
         ICurrentUser currentUser,
         IAuditLogService auditLogService,
+        INotificationService notificationService,
         IEnumerable<IRuleEvaluator> evaluators)
     {
         _dbContext = dbContext;
         _currentUser = currentUser;
         _auditLogService = auditLogService;
+        _notificationService = notificationService;
         _evaluatorsByType = evaluators.ToDictionary(e => e.RuleType, StringComparer.OrdinalIgnoreCase);
     }
 
@@ -246,6 +250,17 @@ public class ComplianceService : IComplianceService
 
         await _dbContext.SaveChangesAsync(cancellationToken);
 
+        if (run.OverallResult == ComplianceStatus.NonCompliant)
+        {
+            await _notificationService.CreateForOrganizationAsync(
+                product.ManufacturerOrgId,
+                NotificationType.CheckFailed,
+                $"Compliance check failed for {product.Name} ({product.PassportCode}).",
+                nameof(Product),
+                product.Id.ToString(),
+                cancellationToken);
+        }
+
         return MapRunDto(run, checks);
     }
 
@@ -383,6 +398,17 @@ public class ComplianceService : IComplianceService
             new { PassportStatus = nextStatus.ToString(), Decision = request.Decision.ToString(), review.RunId, review.Comments });
 
         await _dbContext.SaveChangesAsync(cancellationToken);
+
+        var notifType = request.Decision == ReviewDecision.CorrectionsRequested
+            ? NotificationType.CorrectionsRequested
+            : NotificationType.General;
+        await _notificationService.CreateForOrganizationAsync(
+            product.ManufacturerOrgId,
+            notifType,
+            $"Auditor review ({request.Decision}) for {product.Name} ({product.PassportCode}): {review.Comments}",
+            nameof(Product),
+            product.Id.ToString(),
+            cancellationToken);
 
         return new ComplianceReviewDto
         {

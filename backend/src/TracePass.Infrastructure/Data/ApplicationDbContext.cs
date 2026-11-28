@@ -57,6 +57,14 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<ComplianceReview> ComplianceReviews => Set<ComplianceReview>();
 
+    public DbSet<Recall> Recalls => Set<Recall>();
+
+    public DbSet<RecallNotice> RecallNotices => Set<RecallNotice>();
+
+    public DbSet<Incident> Incidents => Set<Incident>();
+
+    public DbSet<Notification> Notifications => Set<Notification>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -565,6 +573,56 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 .WithMany()
                 .HasForeignKey(r => r.RunId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Recall>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+
+            entity.Property(r => r.RecallCode).HasMaxLength(50).IsRequired();
+            entity.Property(r => r.Reason).HasMaxLength(1000).IsRequired();
+            entity.Property(r => r.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(r => r.InitiatedBy).HasMaxLength(128).IsRequired();
+
+            entity.HasIndex(r => r.RecallCode).IsUnique();
+
+            entity.HasOne(r => r.Product).WithMany().HasForeignKey(r => r.ProductId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(r => r.Batch).WithMany().HasForeignKey(r => r.BatchId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        builder.Entity<RecallNotice>(entity =>
+        {
+            entity.HasKey(n => n.Id);
+
+            entity.HasOne(n => n.Recall).WithMany(r => r.Notices).HasForeignKey(n => n.RecallId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(n => n.Organization).WithMany().HasForeignKey(n => n.OrganizationId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<Incident>(entity =>
+        {
+            entity.HasKey(i => i.Id);
+
+            entity.Property(i => i.Description).HasMaxLength(2000).IsRequired();
+            entity.Property(i => i.Severity).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(i => i.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(i => i.ReportedBy).HasMaxLength(128).IsRequired();
+            entity.Property(i => i.AssignedTo).HasMaxLength(150);
+            entity.Property(i => i.ResolutionNotes).HasMaxLength(2000);
+
+            entity.HasOne(i => i.Product).WithMany().HasForeignKey(i => i.ProductId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Notification>(entity =>
+        {
+            entity.HasKey(n => n.Id);
+
+            entity.Property(n => n.UserId).HasMaxLength(128).IsRequired();
+            entity.Property(n => n.Type).HasConversion<string>().HasMaxLength(40).IsRequired();
+            entity.Property(n => n.Message).HasMaxLength(1000).IsRequired();
+            entity.Property(n => n.LinkEntityType).HasMaxLength(100);
+            entity.Property(n => n.LinkEntityId).HasMaxLength(100);
+
+            entity.HasIndex(n => new { n.UserId, n.IsRead, n.CreatedAt });
         });
     }
 }
