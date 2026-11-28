@@ -23,6 +23,20 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<SupplierMaterialCategory> SupplierMaterialCategories => Set<SupplierMaterialCategory>();
 
+    public DbSet<Product> Products => Set<Product>();
+
+    public DbSet<ProductBatch> ProductBatches => Set<ProductBatch>();
+
+    public DbSet<ProductMaterial> ProductMaterials => Set<ProductMaterial>();
+
+    public DbSet<ProductClaim> ProductClaims => Set<ProductClaim>();
+
+    public DbSet<SustainabilityInfo> SustainabilityInfos => Set<SustainabilityInfo>();
+
+    public DbSet<QrCode> QrCodes => Set<QrCode>();
+
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -143,6 +157,191 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                 .WithMany(profile => profile.MaterialCategories)
                 .HasForeignKey(smc => smc.SupplierProfileId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<Product>(entity =>
+        {
+            entity.HasKey(p => p.Id);
+
+            entity.Property(p => p.PassportCode)
+                .HasMaxLength(32)
+                .IsRequired();
+
+            entity.HasIndex(p => p.PassportCode)
+                .IsUnique();
+
+            entity.Property(p => p.StyleNumber)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.Property(p => p.Name)
+                .HasMaxLength(200)
+                .IsRequired();
+
+            entity.Property(p => p.Category)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.Property(p => p.Brand)
+                .HasMaxLength(150)
+                .IsRequired();
+
+            entity.Property(p => p.Description)
+                .HasMaxLength(2000);
+
+            entity.Property(p => p.PassportStatus)
+                .HasConversion<string>()
+                .HasMaxLength(40)
+                .IsRequired();
+
+            entity.Property(p => p.ComplianceStatus)
+                .HasConversion<string>()
+                .HasMaxLength(40)
+                .IsRequired();
+
+            entity.HasOne(p => p.ManufacturerOrg)
+                .WithMany()
+                .HasForeignKey(p => p.ManufacturerOrgId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(p => p.ManufacturerOrgId);
+            entity.HasIndex(p => p.PassportStatus);
+        });
+
+        builder.Entity<ProductBatch>(entity =>
+        {
+            entity.HasKey(b => b.Id);
+
+            entity.Property(b => b.BatchNo)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.Property(b => b.ProductionOrderNo)
+                .HasMaxLength(100);
+
+            entity.Property(b => b.ProductionLocation)
+                .HasMaxLength(200)
+                .IsRequired();
+
+            entity.HasOne(b => b.Product)
+                .WithMany(p => p.Batches)
+                .HasForeignKey(b => b.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(b => new { b.ProductId, b.BatchNo })
+                .IsUnique();
+        });
+
+        builder.Entity<ProductMaterial>(entity =>
+        {
+            entity.HasKey(pm => pm.Id);
+
+            entity.Property(pm => pm.Percentage)
+                .HasPrecision(5, 2);
+
+            entity.Property(pm => pm.Notes)
+                .HasMaxLength(500);
+
+            entity.HasOne(pm => pm.Product)
+                .WithMany(p => p.Materials)
+                .HasForeignKey(pm => pm.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(pm => pm.Material)
+                .WithMany()
+                .HasForeignKey(pm => pm.MaterialId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(pm => pm.SupplierOrg)
+                .WithMany()
+                .HasForeignKey(pm => pm.SupplierOrgId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ProductClaim>(entity =>
+        {
+            entity.HasKey(pc => pc.Id);
+
+            entity.Property(pc => pc.ClaimType)
+                .HasConversion<string>()
+                .HasMaxLength(50)
+                .IsRequired();
+
+            entity.Property(pc => pc.Description)
+                .HasMaxLength(500)
+                .IsRequired();
+
+            entity.HasOne(pc => pc.Product)
+                .WithMany(p => p.Claims)
+                .HasForeignKey(pc => pc.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<SustainabilityInfo>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+
+            entity.Property(s => s.RecycledContentPercent)
+                .HasPrecision(5, 2);
+
+            entity.Property(s => s.CarbonKgPerUnit)
+                .HasPrecision(10, 3);
+
+            entity.Property(s => s.RecyclabilityNotes)
+                .HasMaxLength(1000);
+
+            entity.HasOne(s => s.Product)
+                .WithOne(p => p.SustainabilityInfo)
+                .HasForeignKey<SustainabilityInfo>(s => s.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(s => s.ProductId)
+                .IsUnique();
+        });
+
+        builder.Entity<QrCode>(entity =>
+        {
+            entity.HasKey(q => q.Id);
+
+            entity.Property(q => q.CodeValue)
+                .HasMaxLength(500)
+                .IsRequired();
+
+            entity.HasOne(q => q.Product)
+                .WithOne(p => p.QrCode)
+                .HasForeignKey<QrCode>(q => q.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(q => q.ProductId)
+                .IsUnique();
+        });
+
+        builder.Entity<AuditLog>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+
+            entity.Property(a => a.UserId)
+                .HasMaxLength(128);
+
+            entity.Property(a => a.Source)
+                .HasConversion<string>()
+                .HasMaxLength(30)
+                .IsRequired();
+
+            entity.Property(a => a.Action)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.Property(a => a.EntityType)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.Property(a => a.EntityId)
+                .HasMaxLength(100)
+                .IsRequired();
+
+            entity.HasIndex(a => a.CreatedAt);
+            entity.HasIndex(a => new { a.EntityType, a.EntityId });
         });
     }
 }

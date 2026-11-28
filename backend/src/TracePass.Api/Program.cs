@@ -148,6 +148,12 @@ builder.Services.AddAuthorization(options =>
 
     options.AddPolicy("AuditorOnly", policy =>
         policy.RequireRole(TracePassRoles.Auditor));
+
+    options.AddPolicy("ManufacturerOrAdmin", policy =>
+        policy.RequireRole(TracePassRoles.Manufacturer, TracePassRoles.Administrator));
+
+    options.AddPolicy("AuditorOrAdmin", policy =>
+        policy.RequireRole(TracePassRoles.Auditor, TracePassRoles.Administrator));
 });
 
 Log.Logger = new LoggerConfiguration()
@@ -177,6 +183,22 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<
     TracePass.Application.Suppliers.ISupplierService,
     TracePass.Infrastructure.Services.SupplierService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.AuditLogs.IAuditLogService,
+    TracePass.Infrastructure.Services.AuditLogService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Passports.IPassportCodeGenerator,
+    TracePass.Infrastructure.Services.PassportCodeGenerator>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Passports.IQrCodeImageGenerator,
+    TracePass.Infrastructure.Services.QrCodeImageGenerator>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Passports.IProductService,
+    TracePass.Infrastructure.Services.ProductService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<
     OrganizationValidator>();
@@ -231,6 +253,8 @@ else
 {
     app.UseHttpsRedirection();
 }
+
+app.UseMiddleware<TracePass.Api.Middleware.ExceptionHandlingMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();

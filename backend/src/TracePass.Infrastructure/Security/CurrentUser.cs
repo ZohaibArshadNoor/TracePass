@@ -1,4 +1,4 @@
-﻿using System.Security.Claims;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using TracePass.Application.Common.Interfaces;
@@ -28,8 +28,12 @@ public class CurrentUser : ICurrentUser
             .User.Identity?.IsAuthenticated ?? false;
 
     public bool IsAdministrator =>
-    _httpContextAccessor.HttpContext?
-        .User.IsInRole("Administrator") ?? false;
+        _httpContextAccessor.HttpContext?
+            .User.IsInRole("Administrator") ?? false;
+
+    public bool IsInRole(string role) =>
+        _httpContextAccessor.HttpContext?
+            .User.IsInRole(role) ?? false;
 
     public async Task<Guid?> GetOrganizationIdAsync(
         CancellationToken cancellationToken = default)

@@ -1,4 +1,4 @@
-﻿namespace TracePass.Application.Common.Interfaces;
+namespace TracePass.Application.Common.Interfaces;
 
 public interface ICurrentUser
 {
@@ -7,6 +7,8 @@ public interface ICurrentUser
     bool IsAuthenticated { get; }
 
     bool IsAdministrator { get; }
+
+    bool IsInRole(string role);
 
     Task<Guid?> GetOrganizationIdAsync(
         CancellationToken cancellationToken = default);
