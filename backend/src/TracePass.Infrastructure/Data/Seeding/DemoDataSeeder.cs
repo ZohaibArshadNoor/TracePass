@@ -7,7 +7,7 @@ namespace TracePass.Infrastructure.Data.Seeding;
 
 public static class DemoDataSeeder
 {
-    private const string DemoPassword = "123";
+    private const string DemoPassword = "password123";
 
     public static async Task SeedAsync(
         ApplicationDbContext dbContext,
@@ -496,6 +496,16 @@ public static class DemoDataSeeder
             {
                 var errors = string.Join("; ", result.Errors.Select(e => e.Description));
                 throw new InvalidOperationException($"Could not seed demo user '{email}': {errors}");
+            }
+        }
+        else if (!await userManager.CheckPasswordAsync(user, DemoPassword))
+        {
+            var token = await userManager.GeneratePasswordResetTokenAsync(user);
+            var resetResult = await userManager.ResetPasswordAsync(user, token, DemoPassword);
+            if (!resetResult.Succeeded)
+            {
+                var errors = string.Join("; ", resetResult.Errors.Select(e => e.Description));
+                throw new InvalidOperationException($"Could not reset demo user password for '{email}': {errors}");
             }
         }
 
