@@ -47,6 +47,16 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<SupportingDocument> SupportingDocuments => Set<SupportingDocument>();
 
+    public DbSet<ComplianceRule> ComplianceRules => Set<ComplianceRule>();
+
+    public DbSet<ComplianceRequirement> ComplianceRequirements => Set<ComplianceRequirement>();
+
+    public DbSet<ComplianceCheckRun> ComplianceCheckRuns => Set<ComplianceCheckRun>();
+
+    public DbSet<ComplianceCheck> ComplianceChecks => Set<ComplianceCheck>();
+
+    public DbSet<ComplianceReview> ComplianceReviews => Set<ComplianceReview>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -470,6 +480,91 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
             entity.HasOne(d => d.Product).WithMany().HasForeignKey(d => d.ProductId).OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(d => d.Batch).WithMany().HasForeignKey(d => d.BatchId).OnDelete(DeleteBehavior.SetNull);
             entity.HasOne(d => d.File).WithMany().HasForeignKey(d => d.FileId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ComplianceRule>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+
+            entity.Property(r => r.Name).HasMaxLength(150).IsRequired();
+            entity.Property(r => r.RuleType).HasMaxLength(80).IsRequired();
+            entity.Property(r => r.ConfigJson).IsRequired();
+            entity.Property(r => r.Severity).HasConversion<string>().HasMaxLength(30).IsRequired();
+        });
+
+        builder.Entity<ComplianceRequirement>(entity =>
+        {
+            entity.HasKey(req => req.Id);
+
+            entity.Property(req => req.ProductCategory).HasMaxLength(100).IsRequired();
+            entity.Property(req => req.ClaimType).HasConversion<string>().HasMaxLength(50);
+
+            entity.HasOne(req => req.Rule)
+                .WithMany(r => r.Requirements)
+                .HasForeignKey(req => req.RuleId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        builder.Entity<ComplianceCheckRun>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+
+            entity.Property(r => r.StartedBy).HasMaxLength(128).IsRequired();
+            entity.Property(r => r.OverallResult).HasConversion<string>().HasMaxLength(40).IsRequired();
+
+            entity.HasOne(r => r.Product)
+                .WithMany()
+                .HasForeignKey(r => r.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(r => new { r.ProductId, r.StartedAt });
+        });
+
+        builder.Entity<ComplianceCheck>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+
+            entity.Property(c => c.RuleName).HasMaxLength(150).IsRequired();
+            entity.Property(c => c.RuleType).HasMaxLength(80).IsRequired();
+            entity.Property(c => c.Severity).HasConversion<string>().HasMaxLength(30).IsRequired();
+            entity.Property(c => c.Result).HasConversion<string>().HasMaxLength(20).IsRequired();
+            entity.Property(c => c.ReasonCode).HasMaxLength(100).IsRequired();
+            entity.Property(c => c.Details).HasMaxLength(1000).IsRequired();
+            entity.Property(c => c.Explanation).HasMaxLength(2000);
+
+            entity.HasOne(c => c.Run)
+                .WithMany(r => r.Checks)
+                .HasForeignKey(c => c.RunId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(c => c.Product)
+                .WithMany()
+                .HasForeignKey(c => c.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(c => c.Rule)
+                .WithMany()
+                .HasForeignKey(c => c.RuleId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<ComplianceReview>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+
+            entity.Property(r => r.ReviewerId).HasMaxLength(128).IsRequired();
+            entity.Property(r => r.Decision).HasConversion<string>().HasMaxLength(40).IsRequired();
+            entity.Property(r => r.Comments).HasMaxLength(2000).IsRequired();
+
+            entity.HasOne(r => r.Product)
+                .WithMany()
+                .HasForeignKey(r => r.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(r => r.Run)
+                .WithMany()
+                .HasForeignKey(r => r.RunId)
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

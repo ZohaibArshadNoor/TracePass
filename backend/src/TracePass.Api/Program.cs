@@ -161,6 +161,12 @@ builder.Services.AddAuthorization(options =>
             TracePassRoles.Supplier,
             TracePassRoles.Distributor,
             TracePassRoles.Administrator));
+
+    options.AddPolicy("ManufacturerAuditorOrAdmin", policy =>
+        policy.RequireRole(
+            TracePassRoles.Manufacturer,
+            TracePassRoles.Auditor,
+            TracePassRoles.Administrator));
 });
 
 Log.Logger = new LoggerConfiguration()
@@ -223,6 +229,19 @@ builder.Services.AddScoped<
     TracePass.Application.Certificates.ICertificateService,
     TracePass.Infrastructure.Services.CertificateService>();
 
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.RequiredFieldsEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.CompositionTotals100Evaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.RequiredCertificateEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.CertificateValidEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.ClaimNeedsEvidenceEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.SupplierVerifiedEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.OriginDeclaredEvaluator>();
+builder.Services.AddSingleton<TracePass.Application.Compliance.IRuleEvaluator, TracePass.Application.Compliance.Evaluators.TimelineConsistentEvaluator>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Compliance.IComplianceService,
+    TracePass.Infrastructure.Services.ComplianceService>();
+
 builder.Services.AddValidatorsFromAssemblyContaining<
     OrganizationValidator>();
 
@@ -261,6 +280,7 @@ using (var scope = app.Services.CreateScope())
         app.Configuration);
 
     await MasterDataSeeder.SeedAsync(dbContext);
+    await ComplianceRuleSeeder.SeedAsync(dbContext);
 }
 
 if (app.Environment.IsDevelopment())
