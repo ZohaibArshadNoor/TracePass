@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TracePass.Application.Common.Paging;
 using TracePass.Application.Passports;
+using TracePass.Application.Traceability;
 using TracePass.Domain.Entities;
 
 namespace TracePass.Api.Controllers;
@@ -13,6 +14,7 @@ namespace TracePass.Api.Controllers;
 public class ProductsController : ControllerBase
 {
     private readonly IProductService _productService;
+    private readonly ITraceabilityService _traceabilityService;
     private readonly IValidator<CreateProductRequest> _createValidator;
     private readonly IValidator<UpdateProductRequest> _updateValidator;
     private readonly IValidator<UpdateCompositionRequest> _compositionValidator;
@@ -23,6 +25,7 @@ public class ProductsController : ControllerBase
 
     public ProductsController(
         IProductService productService,
+        ITraceabilityService traceabilityService,
         IValidator<CreateProductRequest> createValidator,
         IValidator<UpdateProductRequest> updateValidator,
         IValidator<UpdateCompositionRequest> compositionValidator,
@@ -32,6 +35,7 @@ public class ProductsController : ControllerBase
         IValidator<UpdateBatchRequest> updateBatchValidator)
     {
         _productService = productService;
+        _traceabilityService = traceabilityService;
         _createValidator = createValidator;
         _updateValidator = updateValidator;
         _compositionValidator = compositionValidator;
@@ -253,6 +257,18 @@ public class ProductsController : ControllerBase
         }
 
         return File(result.Value.PngBytes, "image/png", $"tracepass-qr-{id:N}.png");
+    }
+
+    [HttpGet("{id:guid}/timeline")]
+    public async Task<IActionResult> GetTimeline(
+        Guid id,
+        [FromQuery] TimelineFilterQuery filter,
+        CancellationToken cancellationToken = default)
+    {
+        var timeline = await _traceabilityService.GetProductTimelineAsync(id, filter, cancellationToken);
+        return timeline is null
+            ? NotFound(new { message = $"Product passport '{id}' was not found." })
+            : Ok(timeline);
     }
 
     private BadRequestObjectResult ValidationBadRequest(FluentValidation.Results.ValidationResult validation)

@@ -154,6 +154,13 @@ builder.Services.AddAuthorization(options =>
 
     options.AddPolicy("AuditorOrAdmin", policy =>
         policy.RequireRole(TracePassRoles.Auditor, TracePassRoles.Administrator));
+
+    options.AddPolicy("SupplyChainActor", policy =>
+        policy.RequireRole(
+            TracePassRoles.Manufacturer,
+            TracePassRoles.Supplier,
+            TracePassRoles.Distributor,
+            TracePassRoles.Administrator));
 });
 
 Log.Logger = new LoggerConfiguration()
@@ -199,6 +206,14 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<
     TracePass.Application.Passports.IProductService,
     TracePass.Infrastructure.Services.ProductService>();
+
+builder.Services.AddSingleton<
+    TracePass.Application.Traceability.ITimelineMergeService,
+    TracePass.Infrastructure.Services.TimelineMergeService>();
+
+builder.Services.AddScoped<
+    TracePass.Application.Traceability.ITraceabilityService,
+    TracePass.Infrastructure.Services.TraceabilityService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<
     OrganizationValidator>();

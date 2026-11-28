@@ -37,6 +37,10 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
+    public DbSet<SupplyChainEvent> SupplyChainEvents => Set<SupplyChainEvent>();
+
+    public DbSet<Shipment> Shipments => Set<Shipment>();
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -342,6 +346,78 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
             entity.HasIndex(a => a.CreatedAt);
             entity.HasIndex(a => new { a.EntityType, a.EntityId });
+        });
+
+        builder.Entity<SupplyChainEvent>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+
+            entity.Property(e => e.EventType)
+                .HasConversion<string>()
+                .HasMaxLength(40)
+                .IsRequired();
+
+            entity.Property(e => e.Location)
+                .HasMaxLength(200)
+                .IsRequired();
+
+            entity.Property(e => e.ReferenceNo)
+                .HasMaxLength(100);
+
+            entity.Property(e => e.Notes)
+                .HasMaxLength(1000);
+
+            entity.HasOne(e => e.Product)
+                .WithMany()
+                .HasForeignKey(e => e.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Batch)
+                .WithMany()
+                .HasForeignKey(e => e.BatchId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(e => e.Organization)
+                .WithMany()
+                .HasForeignKey(e => e.OrganizationId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(e => new { e.ProductId, e.EventDate });
+        });
+
+        builder.Entity<Shipment>(entity =>
+        {
+            entity.HasKey(s => s.Id);
+
+            entity.Property(s => s.Status)
+                .HasConversion<string>()
+                .HasMaxLength(30)
+                .IsRequired();
+
+            entity.Property(s => s.ReferenceNo)
+                .HasMaxLength(100);
+
+            entity.HasOne(s => s.Product)
+                .WithMany()
+                .HasForeignKey(s => s.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(s => s.Batch)
+                .WithMany()
+                .HasForeignKey(s => s.BatchId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(s => s.FromOrg)
+                .WithMany()
+                .HasForeignKey(s => s.FromOrgId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(s => s.ToOrg)
+                .WithMany()
+                .HasForeignKey(s => s.ToOrgId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(s => new { s.ProductId, s.ShippedDate });
         });
     }
 }
