@@ -293,7 +293,11 @@ export function OrganizationsUsersPage() {
                       </td>
                       <td className="px-5 py-3.5 text-slate-600">{u.email}</td>
                       <td className="px-5 py-3.5">
-                        <StatusBadge status={u.role} showDot={false} />
+                        <div className="flex flex-wrap gap-1">
+                          {u.roles.map((r) => (
+                            <StatusBadge key={r} status={r} showDot={false} />
+                          ))}
+                        </div>
                       </td>
                       <td className="px-5 py-3.5 text-slate-600">{u.organizationName ?? '—'}</td>
                       <td className="px-5 py-3.5">

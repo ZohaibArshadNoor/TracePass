@@ -89,14 +89,28 @@ export interface CurrentUser {
   firstName: string
   lastName: string
   role: Role
+  roles: Role[]
   organizationId: string | null
-  organizationName: string | null
+  organizationName?: string | null
+}
+
+export interface CurrentUserApiResponse {
+  id: string
+  email: string
+  firstName: string
+  lastName: string
+  organizationId: string | null
+  roles: Role[]
 }
 
 export interface LoginResponse {
   accessToken: string
   expiresAt: string
-  user: CurrentUser
+  userId: string
+  email: string
+  firstName: string
+  lastName: string
+  roles: Role[]
 }
 
 export interface Organization {
@@ -117,7 +131,7 @@ export interface UserItem {
   email: string
   firstName: string
   lastName: string
-  role: string
+  roles: string[]
   organizationId: string | null
   organizationName: string | null
   isActive: boolean
