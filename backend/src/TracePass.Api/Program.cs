@@ -9,6 +9,8 @@ using Serilog;
 using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using TracePass.Application.Authentication;
 using TracePass.Application.Common.Interfaces;
 using TracePass.Application.Organizations;
@@ -242,6 +244,22 @@ builder.Services.AddScoped<
     TracePass.Application.Compliance.IComplianceService,
     TracePass.Infrastructure.Services.ComplianceService>();
 
+builder.Services.AddScoped<
+    TracePass.Application.Public.IPublicPassportService,
+    TracePass.Infrastructure.Services.PublicPassportService>();
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddFixedWindowLimiter("PublicPassport", limiterOptions =>
+    {
+        limiterOptions.PermitLimit = 60;
+        limiterOptions.Window = TimeSpan.FromMinutes(1);
+        limiterOptions.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        limiterOptions.QueueLimit = 0;
+    });
+});
+
 builder.Services.AddValidatorsFromAssemblyContaining<
     OrganizationValidator>();
 
@@ -298,6 +316,8 @@ else
 }
 
 app.UseMiddleware<TracePass.Api.Middleware.ExceptionHandlingMiddleware>();
+
+app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();
