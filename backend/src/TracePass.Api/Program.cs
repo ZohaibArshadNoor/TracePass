@@ -72,7 +72,17 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services
-    .AddIdentity<ApplicationUser, IdentityRole>()
+    .AddIdentity<ApplicationUser, IdentityRole>(options =>
+    {
+        if (builder.Environment.IsDevelopment())
+        {
+            options.Password.RequiredLength = 3;
+            options.Password.RequireDigit = false;
+            options.Password.RequireLowercase = false;
+            options.Password.RequireUppercase = false;
+            options.Password.RequireNonAlphanumeric = false;
+        }
+    })
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
@@ -341,6 +351,11 @@ using (var scope = app.Services.CreateScope())
 
     await MasterDataSeeder.SeedAsync(dbContext);
     await ComplianceRuleSeeder.SeedAsync(dbContext);
+
+    if (app.Environment.IsDevelopment())
+    {
+        await DemoDataSeeder.SeedAsync(dbContext, userManager);
+    }
 }
 
 if (app.Environment.IsDevelopment())
