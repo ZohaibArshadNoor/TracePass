@@ -349,12 +349,22 @@ using (var scope = app.Services.CreateScope())
         userManager,
         app.Configuration);
 
-    await MasterDataSeeder.SeedAsync(dbContext);
-    await ComplianceRuleSeeder.SeedAsync(dbContext);
+    var seedDemoData = app.Configuration.GetValue<bool>("SeedDemoData");
 
     if (app.Environment.IsDevelopment())
     {
-        await DemoDataSeeder.SeedAsync(dbContext, userManager);
+        await DemoDataSeeder.SeedUsersOnlyAsync(userManager);
+    }
+
+    if (seedDemoData)
+    {
+        await MasterDataSeeder.SeedAsync(dbContext);
+        await ComplianceRuleSeeder.SeedAsync(dbContext);
+
+        if (app.Environment.IsDevelopment())
+        {
+            await DemoDataSeeder.SeedAsync(dbContext, userManager);
+        }
     }
 }
 
