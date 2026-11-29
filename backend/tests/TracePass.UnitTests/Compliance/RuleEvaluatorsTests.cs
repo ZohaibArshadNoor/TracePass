@@ -154,4 +154,31 @@ public class RuleEvaluatorsTests
         };
         Assert.Equal(CheckResult.Fail, evaluator.Evaluate(badShipment, rule).Result);
     }
+
+    [Fact]
+    public void Evaluators_SupportSeededRuleConfigSchemas()
+    {
+        var snapshot = CreateValidSnapshot();
+
+        var reqFields = new RequiredFieldsEvaluator();
+        Assert.Equal(CheckResult.Pass, reqFields.Evaluate(snapshot, new ComplianceRule
+        {
+            RuleType = "RequiredFields",
+            ConfigJson = """{"requiredFields":["styleNumber","name","category","brand","description"]}"""
+        }).Result);
+
+        var reqCert = new RequiredCertificateEvaluator();
+        Assert.Equal(CheckResult.Pass, reqCert.Evaluate(snapshot, new ComplianceRule
+        {
+            RuleType = "RequiredCertificate",
+            ConfigJson = """{"certTypes":["GOTS"],"requiredForClaim":"OrganicCotton"}"""
+        }).Result);
+
+        var claimEvidence = new ClaimNeedsEvidenceEvaluator();
+        Assert.Equal(CheckResult.Pass, claimEvidence.Evaluate(snapshot, new ComplianceRule
+        {
+            RuleType = "ClaimNeedsEvidence",
+            ConfigJson = """{"requireVerifiedEvidence":true}"""
+        }).Result);
+    }
 }

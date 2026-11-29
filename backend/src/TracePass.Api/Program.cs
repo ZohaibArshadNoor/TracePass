@@ -313,7 +313,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<
 builder.Services.AddHttpContextAccessor();
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
-    ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
+    ?? ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:5174", "http://127.0.0.1:5174"];
 
 builder.Services.AddCors(options =>
 {
@@ -349,22 +349,16 @@ using (var scope = app.Services.CreateScope())
         userManager,
         app.Configuration);
 
-    var seedDemoData = app.Configuration.GetValue<bool>("SeedDemoData");
+    var seedDemoData = app.Configuration.GetValue<bool?>("SeedDemoData") ?? app.Environment.IsDevelopment();
 
-    if (app.Environment.IsDevelopment())
+    if (seedDemoData && app.Environment.IsDevelopment())
+    {
+        var fileStorage = services.GetRequiredService<TracePass.Application.Certificates.IFileStorage>();
+        await DemoDataSeeder.SeedAsync(dbContext, userManager, fileStorage);
+    }
+    else if (app.Environment.IsDevelopment())
     {
         await DemoDataSeeder.SeedUsersOnlyAsync(userManager);
-    }
-
-    if (seedDemoData)
-    {
-        await MasterDataSeeder.SeedAsync(dbContext);
-        await ComplianceRuleSeeder.SeedAsync(dbContext);
-
-        if (app.Environment.IsDevelopment())
-        {
-            await DemoDataSeeder.SeedAsync(dbContext, userManager);
-        }
     }
 }
 
