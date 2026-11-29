@@ -1,0 +1,1404 @@
+{
+  "organizations": [
+    {
+      "name": "Noor Textile Industries",
+      "type": "Manufacturer",
+      "country": "Pakistan",
+      "registrationNumber": "PK-KHI-NTI-2021-001",
+      "contactEmail": "info@noortextile.com",
+      "contactPhone": "+92-21-35681234",
+      "isVerified": true,
+      "supplierRating": 4.8,
+      "supplierNotes": "Verified garment manufacturer based in Karachi. Supplies clothing to European buyers.",
+      "supportedCategories": ["Fibre", "Yarn", "Fabric", "Dye", "Trim", "Packaging"]
+    },
+    {
+      "name": "Punjab Cotton Suppliers",
+      "type": "Supplier",
+      "country": "Pakistan",
+      "registrationNumber": "PK-PUN-PCS-2020-014",
+      "contactEmail": "sales@punjabcotton.com",
+      "contactPhone": "+92-42-35871234",
+      "isVerified": true,
+      "supplierRating": 4.7,
+      "supplierNotes": "Supplies cotton fibre from farms in Punjab. Provides organic cotton certificates.",
+      "supportedCategories": ["Fibre", "Yarn"]
+    },
+    {
+      "name": "Green Fibre Pakistan",
+      "type": "Supplier",
+      "country": "Pakistan",
+      "registrationNumber": "PK-LHR-GFP-2022-009",
+      "contactEmail": "contact@greenfibre.pk",
+      "contactPhone": "+92-42-35781234",
+      "isVerified": true,
+      "supplierRating": 4.5,
+      "supplierNotes": "Supplies recycled polyester and other recycled materials.",
+      "supportedCategories": ["Fibre", "Yarn", "Fabric"]
+    },
+    {
+      "name": "Karachi Dye Works",
+      "type": "Supplier",
+      "country": "Pakistan",
+      "registrationNumber": "PK-KHI-KDW-2019-021",
+      "contactEmail": "info@karachidye.pk",
+      "contactPhone": "+92-21-34567890",
+      "isVerified": true,
+      "supplierRating": 4.6,
+      "supplierNotes": "Provides fabric dyes and safe colour treatments for clothing.",
+      "supportedCategories": ["Dye", "Fabric"]
+    },
+    {
+      "name": "Classic Textile Accessories",
+      "type": "Supplier",
+      "country": "Pakistan",
+      "registrationNumber": "PK-KHI-CTA-2023-017",
+      "contactEmail": "sales@classicaccessories.pk",
+      "contactPhone": "+92-21-34561234",
+      "isVerified": false,
+      "supplierRating": 3.2,
+      "supplierNotes": "Some supplier documents are missing. Verification is still required.",
+      "supportedCategories": ["Trim", "Packaging"]
+    },
+    {
+      "name": "Euro Fashion Distribution",
+      "type": "Distributor",
+      "country": "Germany",
+      "registrationNumber": "DE-BER-EFD-2018-554",
+      "contactEmail": "supply@eurofashion.de",
+      "contactPhone": "+49-30-45678912",
+      "isVerified": true,
+      "supplierRating": 4.9,
+      "supplierNotes": "Verified clothing distributor serving European retail stores.",
+      "supportedCategories": ["Fabric", "Packaging"]
+    },
+    {
+      "name": "Nordic Apparel Retail",
+      "type": "Buyer",
+      "country": "Netherlands",
+      "registrationNumber": "NL-AMS-NAR-2017-883",
+      "contactEmail": "buying@nordicapparel.eu",
+      "contactPhone": "+31-20-45678912",
+      "isVerified": true,
+      "supplierRating": 4.9,
+      "supplierNotes": "European clothing buyer with a focus on responsible sourcing.",
+      "supportedCategories": ["Fabric", "Packaging"]
+    },
+    {
+      "name": "Global Textile Audit Services",
+      "type": "AuditFirm",
+      "country": "Pakistan",
+      "registrationNumber": "PK-KHI-GTA-2016-031",
+      "contactEmail": "audits@globaltextileaudit.com",
+      "contactPhone": "+92-21-35678912",
+      "isVerified": true,
+      "supplierRating": 4.8,
+      "supplierNotes": "Independent audit firm that reviews textile documents and product records.",
+      "supportedCategories": ["Fibre", "Fabric", "Dye"]
+    }
+  ],
+  "users": [
+    {
+      "email": "admin@test.com",
+      "password": "password123",
+      "firstName": "Ahmed",
+      "lastName": "Khan",
+      "role": "Administrator",
+      "organizationName": "Noor Textile Industries"
+    },
+    {
+      "email": "manufacturer@test.com",
+      "password": "password123",
+      "firstName": "Zohaib",
+      "lastName": "Arshad",
+      "role": "Manufacturer",
+      "organizationName": "Noor Textile Industries"
+    },
+    {
+      "email": "supplier@test.com",
+      "password": "password123",
+      "firstName": "Usman",
+      "lastName": "Ali",
+      "role": "Supplier",
+      "organizationName": "Punjab Cotton Suppliers"
+    },
+    {
+      "email": "auditor@test.com",
+      "password": "password123",
+      "firstName": "Sarah",
+      "lastName": "Ahmed",
+      "role": "Auditor",
+      "organizationName": "Global Textile Audit Services"
+    },
+    {
+      "email": "distributor@test.com",
+      "password": "password123",
+      "firstName": "Michael",
+      "lastName": "Weber",
+      "role": "Distributor",
+      "organizationName": "Euro Fashion Distribution"
+    },
+    {
+      "email": "buyer@test.com",
+      "password": "password123",
+      "firstName": "Emma",
+      "lastName": "De Vries",
+      "role": "Buyer",
+      "organizationName": "Nordic Apparel Retail"
+    }
+  ],
+  "materials": [
+    {
+      "name": "Organic Cotton Fibre",
+      "category": "Fibre",
+      "originCountry": "Pakistan",
+      "notes": "Soft cotton grown without harmful chemicals."
+    },
+    {
+      "name": "Recycled Polyester Fibre",
+      "category": "Fibre",
+      "originCountry": "Pakistan",
+      "notes": "Fibre made from recycled plastic bottles."
+    },
+    {
+      "name": "Regular Cotton Fibre",
+      "category": "Fibre",
+      "originCountry": "Pakistan",
+      "notes": "Natural cotton fibre collected from local farms."
+    },
+    {
+      "name": "Cotton Yarn",
+      "category": "Yarn",
+      "originCountry": "Pakistan",
+      "notes": "Cotton thread used to make knitted fabric."
+    },
+    {
+      "name": "Cotton Knitted Fabric",
+      "category": "Fabric",
+      "originCountry": "Pakistan",
+      "notes": "Soft knitted fabric used for shirts and clothing."
+    },
+    {
+      "name": "Navy Blue Fabric Dye",
+      "category": "Dye",
+      "originCountry": "Pakistan",
+      "notes": "Blue colour used for clothing fabric."
+    },
+    {
+      "name": "Plastic Shirt Buttons",
+      "category": "Trim",
+      "originCountry": "Pakistan",
+      "notes": "Buttons used on polo shirts and casual clothing."
+    },
+    {
+      "name": "Cotton Sewing Thread",
+      "category": "Trim",
+      "originCountry": "Pakistan",
+      "notes": "Strong thread used for stitching garments."
+    },
+    {
+      "name": "Recycled Paper Packaging",
+      "category": "Packaging",
+      "originCountry": "Pakistan",
+      "notes": "Paper packaging made from recycled material."
+    },
+    {
+      "name": "White Cotton Fabric",
+      "category": "Fabric",
+      "originCountry": "Pakistan",
+      "notes": "Lightweight white fabric used for casual shirts."
+    }
+  ],
+  "storedFiles": [
+    {
+      "originalName": "gots-organic-cotton-2026.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 245760,
+      "uploadedByEmail": "supplier@test.com"
+    },
+    {
+      "originalName": "oeko-tex-navy-dye-2026.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 318400,
+      "uploadedByEmail": "manufacturer@test.com"
+    },
+    {
+      "originalName": "grs-recycled-polyester-2026.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 286720,
+      "uploadedByEmail": "supplier@test.com"
+    },
+    {
+      "originalName": "cotton-quality-test-report.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 189440,
+      "uploadedByEmail": "manufacturer@test.com"
+    },
+    {
+      "originalName": "supplier-registration-documents.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 204800,
+      "uploadedByEmail": "supplier@test.com"
+    },
+    {
+      "originalName": "recycled-material-proof.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 225280,
+      "uploadedByEmail": "supplier@test.com"
+    },
+    {
+      "originalName": "organic-cotton-lab-report.pdf",
+      "contentType": "application/pdf",
+      "sizeBytes": 196608,
+      "uploadedByEmail": "supplier@test.com"
+    }
+  ],
+  "products": [
+    {
+      "passportCode": "TP-8F4K9X",
+      "styleNumber": "NTI-POLO-001",
+      "name": "Organic Cotton Polo Shirt",
+      "category": "Knitwear",
+      "brand": "Noor Essentials",
+      "manufacturerOrgName": "Noor Textile Industries",
+      "description": "A soft everyday polo shirt made with organic cotton. Designed for comfort and long use.",
+      "passportStatus": "Published",
+      "complianceStatus": "Compliant",
+      "publishedDaysAgo": 10,
+      "qrCode": {
+        "codeValue": "http://localhost:5173/p/TP-8F4K9X",
+        "generatedDaysAgo": 12
+      },
+      "composition": [
+        {
+          "materialName": "Organic Cotton Fibre",
+          "supplierOrgName": "Punjab Cotton Suppliers",
+          "percentage": 100,
+          "notes": "Cotton sourced from verified farms in Punjab."
+        }
+      ],
+      "claims": [
+        {
+          "claimType": "OrganicCotton",
+          "description": "Made with certified organic cotton grown without harmful chemicals."
+        },
+        {
+          "claimType": "RestrictedSubstancesFree",
+          "description": "The fabric has been tested for harmful chemicals."
+        }
+      ],
+      "sustainability": {
+        "recycledContentPercent": 0,
+        "carbonKgPerUnit": 2.4,
+        "recyclabilityNotes": "The cotton fabric can be recycled where suitable facilities are available."
+      },
+      "batches": [
+        {
+          "batchNo": "BATCH-POLO-2026-001",
+          "productionOrderNo": "PO-NTI-26001",
+          "manufactureDaysAgo": 20,
+          "productionLocation": "Karachi, Pakistan",
+          "quantity": 5000
+        }
+      ],
+      "events": [
+        {
+          "eventType": "FibreSourced",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 35,
+          "location": "Multan, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "FIB-2026-001",
+          "notes": "Organic cotton collected from verified farms."
+        },
+        {
+          "eventType": "Spinning",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 30,
+          "location": "Lahore, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "SPN-2026-001",
+          "notes": "Cotton fibre turned into yarn."
+        },
+        {
+          "eventType": "Knitting",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 27,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "KNT-2026-001",
+          "notes": "Yarn turned into soft knitted fabric."
+        },
+        {
+          "eventType": "Dyeing",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 24,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "DYE-2026-001",
+          "notes": "Fabric dyed using tested navy blue colour."
+        },
+        {
+          "eventType": "Cutting",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 22,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "CUT-2026-001",
+          "notes": "Fabric cut into polo shirt pieces."
+        },
+        {
+          "eventType": "Stitching",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 21,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "STC-2026-001",
+          "notes": "Garments stitched and buttons attached."
+        },
+        {
+          "eventType": "QualityInspection",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 20,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "QC-2026-001",
+          "notes": "Shirts checked for stitching and fabric quality."
+        },
+        {
+          "eventType": "Packing",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 18,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "PKG-2026-001",
+          "notes": "Finished shirts packed for export."
+        },
+        {
+          "eventType": "Dispatched",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 15,
+          "location": "Karachi Port, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "EXP-2026-001",
+          "notes": "Shipment sent to the European distributor."
+        },
+        {
+          "eventType": "Received",
+          "batchNo": "BATCH-POLO-2026-001",
+          "daysAgo": 7,
+          "location": "Hamburg, Germany",
+          "organizationName": "Euro Fashion Distribution",
+          "referenceNo": "RCV-2026-001",
+          "notes": "Shipment received and checked by the distributor."
+        }
+      ],
+      "shipments": [
+        {
+          "batchNo": "BATCH-POLO-2026-001",
+          "fromOrgName": "Noor Textile Industries",
+          "toOrgName": "Euro Fashion Distribution",
+          "shippedDaysAgo": 15,
+          "receivedDaysAgo": 7,
+          "quantity": 5000,
+          "status": "Received",
+          "referenceNo": "SHIP-NTI-2026-001"
+        },
+        {
+          "batchNo": "BATCH-POLO-2026-001",
+          "fromOrgName": "Euro Fashion Distribution",
+          "toOrgName": "Nordic Apparel Retail",
+          "shippedDaysAgo": 5,
+          "receivedDaysAgo": 3,
+          "quantity": 3000,
+          "status": "Received",
+          "referenceNo": "SHIP-EFD-2026-001"
+        }
+      ]
+    },
+    {
+      "passportCode": "TP-5M2R8Q",
+      "styleNumber": "NTI-TSHIRT-002",
+      "name": "Recycled Cotton Blend T-Shirt",
+      "category": "Knitwear",
+      "brand": "Noor Essentials",
+      "manufacturerOrgName": "Noor Textile Industries",
+      "description": "A comfortable blue T-shirt made with recycled and regular cotton. Some required documents are still missing.",
+      "passportStatus": "UnderReview",
+      "complianceStatus": "NonCompliant",
+      "publishedDaysAgo": 0,
+      "qrCode": {
+        "codeValue": "http://localhost:5173/p/TP-5M2R8Q",
+        "generatedDaysAgo": 5
+      },
+      "composition": [
+        {
+          "materialName": "Organic Cotton Fibre",
+          "supplierOrgName": "Punjab Cotton Suppliers",
+          "percentage": 70,
+          "notes": "Cotton sourced from local farms."
+        },
+        {
+          "materialName": "Recycled Polyester Fibre",
+          "supplierOrgName": "Green Fibre Pakistan",
+          "percentage": 30,
+          "notes": "Recycled fibre used to reduce the use of new materials."
+        }
+      ],
+      "claims": [
+        {
+          "claimType": "RecycledContent",
+          "description": "The product contains 30 percent recycled material."
+        },
+        {
+          "claimType": "OrganicCotton",
+          "description": "The product contains organic cotton."
+        }
+      ],
+      "sustainability": {
+        "recycledContentPercent": 30,
+        "carbonKgPerUnit": 1.9,
+        "recyclabilityNotes": "The fabric may be recycled through suitable textile recycling services."
+      },
+      "batches": [
+        {
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "productionOrderNo": "PO-NTI-26002",
+          "manufactureDaysAgo": 8,
+          "productionLocation": "Karachi, Pakistan",
+          "quantity": 3500
+        }
+      ],
+      "events": [
+        {
+          "eventType": "FibreSourced",
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "daysAgo": 25,
+          "location": "Multan, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "FIB-2026-002",
+          "notes": "Cotton fibre collected for this order."
+        },
+        {
+          "eventType": "Spinning",
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "daysAgo": 20,
+          "location": "Lahore, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "SPN-2026-002",
+          "notes": "Cotton fibre turned into yarn."
+        },
+        {
+          "eventType": "Knitting",
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "daysAgo": 15,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "KNT-2026-002",
+          "notes": "Yarn turned into T-shirt fabric."
+        },
+        {
+          "eventType": "Dyeing",
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "daysAgo": 12,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "DYE-2026-002",
+          "notes": "Fabric dyed blue."
+        },
+        {
+          "eventType": "Stitching",
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "daysAgo": 8,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "STC-2026-002",
+          "notes": "T-shirts stitched and checked."
+        }
+      ],
+      "shipments": [
+        {
+          "batchNo": "BATCH-TSHIRT-2026-002",
+          "fromOrgName": "Noor Textile Industries",
+          "toOrgName": "Euro Fashion Distribution",
+          "shippedDaysAgo": 2,
+          "receivedDaysAgo": 0,
+          "quantity": 3500,
+          "status": "Received",
+          "referenceNo": "SHIP-NTI-2026-002"
+        }
+      ]
+    },
+    {
+      "passportCode": "TP-9D7L3W",
+      "styleNumber": "NTI-HOODIE-003",
+      "name": "Organic Cotton Winter Hoodie",
+      "category": "Knitwear",
+      "brand": "Noor Essentials",
+      "manufacturerOrgName": "Noor Textile Industries",
+      "description": "A warm cotton hoodie made for everyday use. This product has a safety issue that needs to be checked.",
+      "passportStatus": "CorrectionsRequested",
+      "complianceStatus": "Warning",
+      "publishedDaysAgo": 0,
+      "qrCode": {
+        "codeValue": "http://localhost:5173/p/TP-9D7L3W",
+        "generatedDaysAgo": 9
+      },
+      "composition": [
+        {
+          "materialName": "Organic Cotton Fibre",
+          "supplierOrgName": "Punjab Cotton Suppliers",
+          "percentage": 100,
+          "notes": "Cotton sourced from verified farms."
+        }
+      ],
+      "claims": [
+        {
+          "claimType": "OrganicCotton",
+          "description": "Made with certified organic cotton."
+        },
+        {
+          "claimType": "SocialCompliance",
+          "description": "The manufacturer follows workplace safety and fair working rules."
+        }
+      ],
+      "sustainability": {
+        "recycledContentPercent": 0,
+        "carbonKgPerUnit": 3.1,
+        "recyclabilityNotes": "The cotton material can be recycled where facilities are available."
+      },
+      "batches": [
+        {
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "productionOrderNo": "PO-NTI-26003",
+          "manufactureDaysAgo": 15,
+          "productionLocation": "Karachi, Pakistan",
+          "quantity": 2000
+        }
+      ],
+      "events": [
+        {
+          "eventType": "FibreSourced",
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "daysAgo": 40,
+          "location": "Multan, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "FIB-2026-003",
+          "notes": "Cotton received from the supplier."
+        },
+        {
+          "eventType": "Spinning",
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "daysAgo": 34,
+          "location": "Lahore, Pakistan",
+          "organizationName": "Punjab Cotton Suppliers",
+          "referenceNo": "SPN-2026-003",
+          "notes": "Cotton fibre turned into yarn."
+        },
+        {
+          "eventType": "Knitting",
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "daysAgo": 28,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "KNT-2026-003",
+          "notes": "Yarn made into thick hoodie fabric."
+        },
+        {
+          "eventType": "Dyeing",
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "daysAgo": 22,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "DYE-2026-003",
+          "notes": "Fabric dyed for the winter collection."
+        },
+        {
+          "eventType": "Stitching",
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "daysAgo": 15,
+          "location": "Karachi, Pakistan",
+          "organizationName": "Noor Textile Industries",
+          "referenceNo": "STC-2026-003",
+          "notes": "Hoodies stitched and prepared."
+        }
+      ],
+      "shipments": [
+        {
+          "batchNo": "BATCH-HOODIE-2026-003",
+          "fromOrgName": "Noor Textile Industries",
+          "toOrgName": "Euro Fashion Distribution",
+          "shippedDaysAgo": 10,
+          "receivedDaysAgo": 8,
+          "quantity": 2000,
+          "status": "Received",
+          "referenceNo": "SHIP-NTI-2026-003"
+        }
+      ]
+    },
+    {
+      "passportCode": "TP-2X6P8N",
+      "styleNumber": "NTI-SHIRT-004",
+      "name": "Classic White Cotton Shirt",
+      "category": "Wovenwear",
+      "brand": "Noor Essentials",
+      "manufacturerOrgName": "Noor Textile Industries",
+      "description": "A simple white cotton shirt for daily wear. Product details are being prepared.",
+      "passportStatus": "Draft",
+      "complianceStatus": "NotEvaluated",
+      "publishedDaysAgo": 0,
+      "qrCode": {
+        "codeValue": "http://localhost:5173/p/TP-2X6P8N",
+        "generatedDaysAgo": 1
+      },
+      "composition": [
+        {
+          "materialName": "Regular Cotton Fibre",
+          "supplierOrgName": "Punjab Cotton Suppliers",
+          "percentage": 100,
+          "notes": "Cotton sourced from farms in Punjab."
+        }
+      ],
+      "claims": [],
+      "sustainability": {
+        "recycledContentPercent": 0,
+        "carbonKgPerUnit": 2.7,
+        "recyclabilityNotes": "Cotton fabric may be recycled through suitable facilities."
+      },
+      "batches": [
+        {
+          "batchNo": "BATCH-SHIRT-2026-004",
+          "productionOrderNo": "PO-NTI-26004",
+          "manufactureDaysAgo": 2,
+          "productionLocation": "Karachi, Pakistan",
+          "quantity": 1500
+        }
+      ],
+      "events": [],
+      "shipments": []
+    }
+  ],
+  "certificates": [
+    {
+      "organizationName": "Punjab Cotton Suppliers",
+      "productPassportCode": "TP-8F4K9X",
+      "batchNo": "BATCH-POLO-2026-001",
+      "materialName": "Organic Cotton Fibre",
+      "certType": "GOTS",
+      "certificateNo": "GOTS-PK-2026-00841",
+      "issuer": "Global Organic Textile Certification",
+      "issuedDaysAgo": 60,
+      "expiryDaysFromToday": 300,
+      "fileOriginalName": "gots-organic-cotton-2026.pdf",
+      "verificationStatus": "Verified",
+      "verificationNotes": "Certificate checked and confirmed. It is valid for the listed cotton supply.",
+      "verifiedByEmail": "auditor@test.com"
+    },
+    {
+      "organizationName": "Noor Textile Industries",
+      "productPassportCode": "TP-8F4K9X",
+      "batchNo": "BATCH-POLO-2026-001",
+      "materialName": "Navy Blue Fabric Dye",
+      "certType": "OekoTex100",
+      "certificateNo": "OTX-NTI-2025-01452",
+      "issuer": "Textile Safety Testing Institute",
+      "issuedDaysAgo": 350,
+      "expiryDaysFromToday": 15,
+      "fileOriginalName": "oeko-tex-navy-dye-2026.pdf",
+      "verificationStatus": "Verified",
+      "verificationNotes": "Certificate is valid but will expire in 15 days. Renewal is needed.",
+      "verifiedByEmail": "auditor@test.com"
+    },
+    {
+      "organizationName": "Green Fibre Pakistan",
+      "productPassportCode": "TP-5M2R8Q",
+      "batchNo": "BATCH-TSHIRT-2026-002",
+      "materialName": "Recycled Polyester Fibre",
+      "certType": "GRS",
+      "certificateNo": "GRS-GFP-2026-00921",
+      "issuer": "Global Recycled Certification Services",
+      "issuedDaysAgo": 10,
+      "expiryDaysFromToday": 355,
+      "fileOriginalName": "grs-recycled-polyester-2026.pdf",
+      "verificationStatus": "Pending",
+      "verificationNotes": "Document uploaded. An auditor still needs to check it.",
+      "verifiedByEmail": null
+    },
+    {
+      "organizationName": "Noor Textile Industries",
+      "productPassportCode": "TP-8F4K9X",
+      "batchNo": "BATCH-POLO-2026-001",
+      "materialName": null,
+      "certType": "TestReport",
+      "certificateNo": "LAB-NTI-2026-00331",
+      "issuer": "Pakistan Textile Testing Laboratory",
+      "issuedDaysAgo": 30,
+      "expiryDaysFromToday": 335,
+      "fileOriginalName": "cotton-quality-test-report.pdf",
+      "verificationStatus": "Verified",
+      "verificationNotes": "The fabric passed the listed quality and safety tests.",
+      "verifiedByEmail": "auditor@test.com"
+    },
+    {
+      "organizationName": "Green Fibre Pakistan",
+      "productPassportCode": "TP-5M2R8Q",
+      "batchNo": "BATCH-TSHIRT-2026-002",
+      "materialName": "Recycled Polyester Fibre",
+      "certType": "TestReport",
+      "certificateNo": "LAB-GFP-2026-00217",
+      "issuer": "Pakistan Textile Testing Laboratory",
+      "issuedDaysAgo": 15,
+      "expiryDaysFromToday": 350,
+      "fileOriginalName": "recycled-material-proof.pdf",
+      "verificationStatus": "Pending",
+      "verificationNotes": "The document needs a manual review before it can be accepted.",
+      "verifiedByEmail": null
+    }
+  ],
+  "supportingDocuments": [
+    {
+      "organizationName": "Punjab Cotton Suppliers",
+      "productPassportCode": "TP-8F4K9X",
+      "batchNo": "BATCH-POLO-2026-001",
+      "fileOriginalName": "organic-cotton-lab-report.pdf",
+      "description": "Test report showing the quality of the organic cotton."
+    },
+    {
+      "organizationName": "Punjab Cotton Suppliers",
+      "productPassportCode": "TP-5M2R8Q",
+      "batchNo": "BATCH-TSHIRT-2026-002",
+      "fileOriginalName": "supplier-registration-documents.pdf",
+      "description": "Supplier registration and business documents."
+    },
+    {
+      "organizationName": "Green Fibre Pakistan",
+      "productPassportCode": "TP-5M2R8Q",
+      "batchNo": "BATCH-TSHIRT-2026-002",
+      "fileOriginalName": "recycled-material-proof.pdf",
+      "description": "Proof showing where the recycled material came from."
+    },
+    {
+      "organizationName": "Noor Textile Industries",
+      "productPassportCode": "TP-9D7L3W",
+      "batchNo": "BATCH-HOODIE-2026-003",
+      "fileOriginalName": "cotton-quality-test-report.pdf",
+      "description": "Cotton quality report for the hoodie batch."
+    }
+  ],
+  "complianceRules": [
+    {
+      "name": "Required Product Details",
+      "ruleType": "RequiredFields",
+      "configJson": "{\"requiredFields\":[\"styleNumber\",\"name\",\"category\",\"brand\",\"description\"]}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Composition Must Equal 100%",
+      "ruleType": "CompositionTotals100",
+      "configJson": "{\"requiredTotal\":100,\"allowZero\":false}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Organic Cotton Certificate Required",
+      "ruleType": "RequiredCertificate",
+      "configJson": "{\"certTypes\":[\"GOTS\"],\"requiredForClaim\":\"OrganicCotton\"}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Certificate Must Be Valid",
+      "ruleType": "CertificateValid",
+      "configJson": "{\"expiryWarningDays\":30,\"rejectExpired\":true}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Claims Need Supporting Documents",
+      "ruleType": "ClaimNeedsEvidence",
+      "configJson": "{\"requireVerifiedEvidence\":true}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Supplier Must Be Verified",
+      "ruleType": "SupplierVerified",
+      "configJson": "{\"requireVerifiedSupplier\":true}",
+      "severity": "Blocking",
+      "isActive": true
+    },
+    {
+      "name": "Product Origin Must Be Declared",
+      "ruleType": "OriginDeclared",
+      "configJson": "{\"required\":true,\"requireCountry\":true}",
+      "severity": "Warning",
+      "isActive": true
+    },
+    {
+      "name": "Production Timeline Must Match",
+      "ruleType": "TimelineConsistent",
+      "configJson": "{\"checkEventDates\":true,\"checkShipmentDates\":true}",
+      "severity": "Warning",
+      "isActive": true
+    }
+  ],
+  "complianceRequirements": [
+    {
+      "ruleName": "Required Product Details",
+      "productCategory": "Knitwear",
+      "claimType": null
+    },
+    {
+      "ruleName": "Composition Must Equal 100%",
+      "productCategory": "Knitwear",
+      "claimType": null
+    },
+    {
+      "ruleName": "Organic Cotton Certificate Required",
+      "productCategory": "Knitwear",
+      "claimType": "OrganicCotton"
+    },
+    {
+      "ruleName": "Certificate Must Be Valid",
+      "productCategory": "Knitwear",
+      "claimType": null
+    },
+    {
+      "ruleName": "Claims Need Supporting Documents",
+      "productCategory": "Knitwear",
+      "claimType": "RecycledContent"
+    },
+    {
+      "ruleName": "Supplier Must Be Verified",
+      "productCategory": "Knitwear",
+      "claimType": null
+    },
+    {
+      "ruleName": "Product Origin Must Be Declared",
+      "productCategory": "Knitwear",
+      "claimType": null
+    },
+    {
+      "ruleName": "Production Timeline Must Match",
+      "productCategory": "Knitwear",
+      "claimType": null
+    }
+  ],
+  "complianceCheckRuns": [
+    {
+      "productPassportCode": "TP-8F4K9X",
+      "startedByEmail": "manufacturer@test.com",
+      "startedDaysAgo": 11,
+      "overallResult": "Compliant",
+      "checks": [
+        {
+          "ruleName": "Required Product Details",
+          "result": "Pass",
+          "reasonCode": "ALL_FIELDS_PRESENT",
+          "details": "All required product details have been provided.",
+          "explanation": "The product has a name, style number, category, brand and description."
+        },
+        {
+          "ruleName": "Composition Must Equal 100%",
+          "result": "Pass",
+          "reasonCode": "COMPOSITION_VALID",
+          "details": "The cotton composition adds up to exactly 100 percent.",
+          "explanation": "The product contains 100 percent organic cotton."
+        },
+        {
+          "ruleName": "Organic Cotton Certificate Required",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATE_FOUND",
+          "details": "A verified organic cotton certificate is available.",
+          "explanation": "The supplier has provided a valid certificate for the cotton used in this product."
+        },
+        {
+          "ruleName": "Certificate Must Be Valid",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATES_VALID",
+          "details": "The required certificates are valid.",
+          "explanation": "No required certificate has expired."
+        },
+        {
+          "ruleName": "Claims Need Supporting Documents",
+          "result": "Pass",
+          "reasonCode": "CLAIMS_SUPPORTED",
+          "details": "The product claims have supporting documents.",
+          "explanation": "The organic cotton claim is supported by a verified certificate."
+        },
+        {
+          "ruleName": "Supplier Must Be Verified",
+          "result": "Pass",
+          "reasonCode": "SUPPLIER_VERIFIED",
+          "details": "All listed suppliers are verified.",
+          "explanation": "The cotton supplier has passed organization verification."
+        },
+        {
+          "ruleName": "Product Origin Must Be Declared",
+          "result": "Pass",
+          "reasonCode": "ORIGIN_PRESENT",
+          "details": "The product material origin is available.",
+          "explanation": "The cotton comes from Pakistan."
+        },
+        {
+          "ruleName": "Production Timeline Must Match",
+          "result": "Pass",
+          "reasonCode": "TIMELINE_VALID",
+          "details": "Production and shipment dates follow the correct order.",
+          "explanation": "The product was made before it was shipped and received."
+        }
+      ]
+    },
+    {
+      "productPassportCode": "TP-5M2R8Q",
+      "startedByEmail": "manufacturer@test.com",
+      "startedDaysAgo": 4,
+      "overallResult": "NonCompliant",
+      "checks": [
+        {
+          "ruleName": "Required Product Details",
+          "result": "Pass",
+          "reasonCode": "ALL_FIELDS_PRESENT",
+          "details": "All required product details have been provided.",
+          "explanation": "The product identity information is complete."
+        },
+        {
+          "ruleName": "Composition Must Equal 100%",
+          "result": "Pass",
+          "reasonCode": "COMPOSITION_VALID",
+          "details": "The cotton and recycled fibre percentages add up to 100 percent.",
+          "explanation": "The product contains 70 percent cotton and 30 percent recycled polyester."
+        },
+        {
+          "ruleName": "Organic Cotton Certificate Required",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATE_FOUND",
+          "details": "An organic cotton certificate has been provided.",
+          "explanation": "The cotton supplier has provided a certificate for the organic cotton."
+        },
+        {
+          "ruleName": "Certificate Must Be Valid",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATES_VALID",
+          "details": "The available certificates have not expired.",
+          "explanation": "The documents are still within their validity dates."
+        },
+        {
+          "ruleName": "Claims Need Supporting Documents",
+          "result": "Fail",
+          "reasonCode": "EVIDENCE_NOT_VERIFIED",
+          "details": "The recycled content claim has no verified supporting certificate.",
+          "explanation": "The recycled material document is waiting for auditor approval. The recycled content claim cannot be confirmed yet."
+        },
+        {
+          "ruleName": "Supplier Must Be Verified",
+          "result": "Pass",
+          "reasonCode": "SUPPLIER_VERIFIED",
+          "details": "The listed suppliers are verified.",
+          "explanation": "Both material suppliers have verified organization records."
+        },
+        {
+          "ruleName": "Product Origin Must Be Declared",
+          "result": "Pass",
+          "reasonCode": "ORIGIN_PRESENT",
+          "details": "The material origin countries are available.",
+          "explanation": "Both materials are listed as coming from Pakistan."
+        },
+        {
+          "ruleName": "Production Timeline Must Match",
+          "result": "Pass",
+          "reasonCode": "TIMELINE_VALID",
+          "details": "The production and shipment dates are in the correct order.",
+          "explanation": "The product was manufactured before shipment."
+        }
+      ]
+    },
+    {
+      "productPassportCode": "TP-9D7L3W",
+      "startedByEmail": "manufacturer@test.com",
+      "startedDaysAgo": 8,
+      "overallResult": "Warning",
+      "checks": [
+        {
+          "ruleName": "Required Product Details",
+          "result": "Pass",
+          "reasonCode": "ALL_FIELDS_PRESENT",
+          "details": "All basic product details are available.",
+          "explanation": "The product identity is complete."
+        },
+        {
+          "ruleName": "Composition Must Equal 100%",
+          "result": "Pass",
+          "reasonCode": "COMPOSITION_VALID",
+          "details": "The product contains 100 percent organic cotton.",
+          "explanation": "The composition total is correct."
+        },
+        {
+          "ruleName": "Organic Cotton Certificate Required",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATE_FOUND",
+          "details": "An organic cotton certificate is available.",
+          "explanation": "The supplier has provided the required cotton document."
+        },
+        {
+          "ruleName": "Certificate Must Be Valid",
+          "result": "Pass",
+          "reasonCode": "CERTIFICATES_VALID",
+          "details": "The available certificates are valid.",
+          "explanation": "No expired certificate was found."
+        },
+        {
+          "ruleName": "Claims Need Supporting Documents",
+          "result": "Warning",
+          "reasonCode": "SOCIAL_EVIDENCE_MISSING",
+          "details": "The workplace safety claim needs a supporting document.",
+          "explanation": "The manufacturer has made a workplace safety claim but has not uploaded an audit report."
+        },
+        {
+          "ruleName": "Supplier Must Be Verified",
+          "result": "Pass",
+          "reasonCode": "SUPPLIER_VERIFIED",
+          "details": "The cotton supplier is verified.",
+          "explanation": "The supplier organization has passed verification."
+        },
+        {
+          "ruleName": "Product Origin Must Be Declared",
+          "result": "Pass",
+          "reasonCode": "ORIGIN_PRESENT",
+          "details": "The material origin is listed.",
+          "explanation": "The cotton is sourced from Pakistan."
+        },
+        {
+          "ruleName": "Production Timeline Must Match",
+          "result": "Pass",
+          "reasonCode": "TIMELINE_VALID",
+          "details": "The production dates are in the correct order.",
+          "explanation": "The product was made before it was shipped."
+        }
+      ]
+    }
+  ],
+  "complianceReviews": [
+    {
+      "productPassportCode": "TP-8F4K9X",
+      "reviewerEmail": "auditor@test.com",
+      "decision": "Approved",
+      "comments": "All required product details and supporting certificates have been checked. The product meets the configured compliance rules.",
+      "reviewedDaysAgo": 10
+    },
+    {
+      "productPassportCode": "TP-5M2R8Q",
+      "reviewerEmail": "auditor@test.com",
+      "decision": "CorrectionsRequested",
+      "comments": "Please provide verified proof for the recycled polyester used in this product before approval.",
+      "reviewedDaysAgo": 2
+    },
+    {
+      "productPassportCode": "TP-9D7L3W",
+      "reviewerEmail": "auditor@test.com",
+      "decision": "CorrectionsRequested",
+      "comments": "Please upload a workplace safety report and check the open product recall before submitting this product again.",
+      "reviewedDaysAgo": 3
+    }
+  ],
+  "recalls": [
+    {
+      "recallCode": "RC-2026-001",
+      "productPassportCode": "TP-9D7L3W",
+      "batchNo": "BATCH-HOODIE-2026-003",
+      "reason": "Some hoodies may contain buttons that can come loose during normal use. The affected batch must be checked before further sale.",
+      "status": "Open",
+      "initiatedByEmail": "auditor@test.com",
+      "initiatedDaysAgo": 2,
+      "notices": [
+        {
+          "organizationName": "Noor Textile Industries",
+          "sentDaysAgo": 2,
+          "acknowledgedDaysAgo": 1
+        },
+        {
+          "organizationName": "Euro Fashion Distribution",
+          "sentDaysAgo": 2,
+          "acknowledgedDaysAgo": 0
+        },
+        {
+          "organizationName": "Nordic Apparel Retail",
+          "sentDaysAgo": 1,
+          "acknowledgedDaysAgo": null
+        },
+        {
+          "organizationName": "Classic Textile Accessories",
+          "sentDaysAgo": 1,
+          "acknowledgedDaysAgo": null
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "productPassportCode": "TP-9D7L3W",
+      "severity": "High",
+      "status": "Investigating",
+      "reportedByEmail": "auditor@test.com",
+      "assignedToEmail": "manufacturer@test.com",
+      "description": "A buyer reported that some hoodie buttons came loose after washing. The affected batch is being checked.",
+      "resolutionNotes": null,
+      "reportedDaysAgo": 2
+    },
+    {
+      "productPassportCode": "TP-5M2R8Q",
+      "severity": "Medium",
+      "status": "Open",
+      "reportedByEmail": "buyer@test.com",
+      "assignedToEmail": "auditor@test.com",
+      "description": "The buyer cannot confirm the recycled material claim because the supporting certificate is still pending.",
+      "resolutionNotes": null,
+      "reportedDaysAgo": 1
+    },
+    {
+      "productPassportCode": "TP-8F4K9X",
+      "severity": "Low",
+      "status": "Resolved",
+      "reportedByEmail": "distributor@test.com",
+      "assignedToEmail": "auditor@test.com",
+      "description": "The first shipment had a small number of damaged paper packages.",
+      "resolutionNotes": "The manufacturer replaced the damaged packages. No product damage was found.",
+      "reportedDaysAgo": 18
+    }
+  ],
+  "notifications": [
+    {
+      "userEmail": "manufacturer@test.com",
+      "type": "CheckFailed",
+      "message": "The recycled content claim for TP-5M2R8Q needs verified supporting documents.",
+      "linkEntityType": "Product",
+      "isRead": false,
+      "createdDaysAgo": 1
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "type": "CorrectionsRequested",
+      "message": "The auditor requested changes to TP-5M2R8Q. Please upload the missing recycled material proof.",
+      "linkEntityType": "Product",
+      "isRead": false,
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "type": "CertificateExpiring",
+      "message": "Your OEKO-TEX certificate will expire in 15 days. Please arrange its renewal.",
+      "linkEntityType": "Certificate",
+      "isRead": false,
+      "createdDaysAgo": 1
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "type": "RecallIssued",
+      "message": "An open recall has been issued for TP-9D7L3W. Check the affected hoodie batch immediately.",
+      "linkEntityType": "Recall",
+      "isRead": false,
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "type": "IncidentReported",
+      "message": "A buyer reported loose buttons on the winter hoodie batch.",
+      "linkEntityType": "Incident",
+      "isRead": false,
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "type": "ReviewRequested",
+      "message": "TP-5M2R8Q is waiting for a compliance review.",
+      "linkEntityType": "Product",
+      "isRead": false,
+      "createdDaysAgo": 4
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "type": "ReviewRequested",
+      "message": "TP-9D7L3W needs a follow-up review after corrections.",
+      "linkEntityType": "Product",
+      "isRead": false,
+      "createdDaysAgo": 3
+    },
+    {
+      "userEmail": "supplier@test.com",
+      "type": "CertificateExpiring",
+      "message": "Your organic cotton certificate is due for renewal soon. Please check its expiry date.",
+      "linkEntityType": "Certificate",
+      "isRead": true,
+      "createdDaysAgo": 5
+    },
+    {
+      "userEmail": "buyer@test.com",
+      "type": "RecallIssued",
+      "message": "A recall notice has been issued for the winter hoodie batch. Please stop further sale of affected items.",
+      "linkEntityType": "Recall",
+      "isRead": false,
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "distributor@test.com",
+      "type": "General",
+      "message": "The latest polo shirt shipment has been received successfully.",
+      "linkEntityType": "Product",
+      "isRead": true,
+      "createdDaysAgo": 7
+    }
+  ],
+  "auditLogs": [
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "User",
+      "action": "ProductCreated",
+      "entityType": "Product",
+      "entityTargetCode": "TP-8F4K9X",
+      "oldValue": null,
+      "newValue": "Organic Cotton Polo Shirt created",
+      "createdDaysAgo": 30
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "User",
+      "action": "ProductSubmitted",
+      "entityType": "Product",
+      "entityTargetCode": "TP-8F4K9X",
+      "oldValue": "Draft",
+      "newValue": "Submitted",
+      "createdDaysAgo": 15
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "source": "User",
+      "action": "ProductApproved",
+      "entityType": "Product",
+      "entityTargetCode": "TP-8F4K9X",
+      "oldValue": "UnderReview",
+      "newValue": "Approved",
+      "createdDaysAgo": 10
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "System",
+      "action": "ProductPublished",
+      "entityType": "Product",
+      "entityTargetCode": "TP-8F4K9X",
+      "oldValue": "Approved",
+      "newValue": "Published",
+      "createdDaysAgo": 10
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "User",
+      "action": "ProductCreated",
+      "entityType": "Product",
+      "entityTargetCode": "TP-5M2R8Q",
+      "oldValue": null,
+      "newValue": "Recycled Cotton Blend T-Shirt created",
+      "createdDaysAgo": 12
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "Agent",
+      "action": "ComplianceCheckCompleted",
+      "entityType": "Product",
+      "entityTargetCode": "TP-5M2R8Q",
+      "oldValue": null,
+      "newValue": "NonCompliant: recycled material proof is not verified",
+      "createdDaysAgo": 4
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "source": "User",
+      "action": "CorrectionsRequested",
+      "entityType": "Product",
+      "entityTargetCode": "TP-5M2R8Q",
+      "oldValue": "UnderReview",
+      "newValue": "CorrectionsRequested",
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "User",
+      "action": "ProductCreated",
+      "entityType": "Product",
+      "entityTargetCode": "TP-9D7L3W",
+      "oldValue": null,
+      "newValue": "Organic Cotton Winter Hoodie created",
+      "createdDaysAgo": 25
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "source": "User",
+      "action": "RecallOpened",
+      "entityType": "Recall",
+      "entityTargetCode": "RC-2026-001",
+      "oldValue": null,
+      "newValue": "Recall opened for TP-9D7L3W",
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "source": "User",
+      "action": "IncidentReported",
+      "entityType": "Incident",
+      "entityTargetCode": "TP-9D7L3W",
+      "oldValue": null,
+      "newValue": "High severity incident reported for loose hoodie buttons",
+      "createdDaysAgo": 2
+    },
+    {
+      "userEmail": "supplier@test.com",
+      "source": "User",
+      "action": "CertificateUploaded",
+      "entityType": "Certificate",
+      "entityTargetCode": "GRS-GFP-2026-00921",
+      "oldValue": null,
+      "newValue": "GRS certificate uploaded and awaiting review",
+      "createdDaysAgo": 10
+    },
+    {
+      "userEmail": "auditor@test.com",
+      "source": "User",
+      "action": "CertificateVerified",
+      "entityType": "Certificate",
+      "entityTargetCode": "GOTS-PK-2026-00841",
+      "oldValue": "Pending",
+      "newValue": "Verified",
+      "createdDaysAgo": 12
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "Automation",
+      "action": "CertificateExpiryWarning",
+      "entityType": "Certificate",
+      "entityTargetCode": "OTX-NTI-2025-01452",
+      "oldValue": "Valid",
+      "newValue": "Expires in 15 days",
+      "createdDaysAgo": 1
+    },
+    {
+      "userEmail": null,
+      "source": "System",
+      "action": "OrganizationVerified",
+      "entityType": "Organization",
+      "entityTargetCode": "Punjab Cotton Suppliers",
+      "oldValue": "Unverified",
+      "newValue": "Verified",
+      "createdDaysAgo": 60
+    },
+    {
+      "userEmail": "manufacturer@test.com",
+      "source": "User",
+      "action": "ProductCreated",
+      "entityType": "Product",
+      "entityTargetCode": "TP-2X6P8N",
+      "oldValue": null,
+      "newValue": "Classic White Cotton Shirt created",
+      "createdDaysAgo": 1
+    }
+  ]
+}

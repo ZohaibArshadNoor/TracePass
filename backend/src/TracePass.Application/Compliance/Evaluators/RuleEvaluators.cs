@@ -29,6 +29,30 @@ internal static class RuleConfigHelper
             ? value
             : fallback;
     }
+
+    public static List<string> GetStringArray(JsonElement root, params string[] propertyNames)
+    {
+        var result = new List<string>();
+        foreach (var propName in propertyNames)
+        {
+            if (root.TryGetProperty(propName, out var arr) && arr.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in arr.EnumerateArray())
+                {
+                    var val = item.GetString();
+                    if (!string.IsNullOrWhiteSpace(val))
+                    {
+                        result.Add(val);
+                    }
+                }
+                if (result.Count > 0)
+                {
+                    return result;
+                }
+            }
+        }
+        return result;
+    }
 }
 
 public class RequiredFieldsEvaluator : IRuleEvaluator
@@ -38,18 +62,7 @@ public class RequiredFieldsEvaluator : IRuleEvaluator
     public RuleEvaluationResult Evaluate(ProductComplianceSnapshot snapshot, ComplianceRule rule)
     {
         using var doc = RuleConfigHelper.Parse(rule.ConfigJson);
-        var fields = new List<string>();
-        if (doc.RootElement.TryGetProperty("fields", out var arr) && arr.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var item in arr.EnumerateArray())
-            {
-                var name = item.GetString();
-                if (!string.IsNullOrWhiteSpace(name))
-                {
-                    fields.Add(name);
-                }
-            }
-        }
+        var fields = RuleConfigHelper.GetStringArray(doc.RootElement, "fields", "requiredFields");
 
         if (fields.Count == 0)
         {
@@ -76,7 +89,7 @@ public class RequiredFieldsEvaluator : IRuleEvaluator
         }
 
         return missing.Count == 0
-            ? new RuleEvaluationResult(CheckResult.Pass, "REQUIRED_FIELDS_PRESENT", "All mandatory product fields are populated.")
+            ? new RuleEvaluationResult(CheckResult.Pass, "ALL_FIELDS_PRESENT", "All required product details have been provided.")
             : new RuleEvaluationResult(CheckResult.Fail, "MISSING_REQUIRED_FIELDS", $"Missing required fields: {string.Join(", ", missing)}.");
     }
 }
@@ -95,7 +108,7 @@ public class CompositionTotals100Evaluator : IRuleEvaluator
 
         var sum = fibres.Sum(f => f.Percentage);
         return sum == 100m
-            ? new RuleEvaluationResult(CheckResult.Pass, "COMPOSITION_SUM_100", "Fibre composition sums to 100%.")
+            ? new RuleEvaluationResult(CheckResult.Pass, "COMPOSITION_VALID", "Fibre composition adds up to 100 percent.")
             : new RuleEvaluationResult(CheckResult.Fail, "COMPOSITION_SUM_INVALID", $"Fibre composition sums to {sum}% instead of 100%.");
     }
 }
@@ -107,8 +120,31 @@ public class RequiredCertificateEvaluator : IRuleEvaluator
     public RuleEvaluationResult Evaluate(ProductComplianceSnapshot snapshot, ComplianceRule rule)
     {
         using var doc = RuleConfigHelper.Parse(rule.ConfigJson);
-        var certTypeStr = RuleConfigHelper.GetString(doc.RootElement, "certType");
-        if (!Enum.TryParse<CertType>(certTypeStr, true, out var certType))
+
+        var requiredForClaimStr = RuleConfigHelper.GetString(doc.RootElement, "requiredForClaim");
+        if (!string.IsNullOrWhiteSpace(requiredForClaimStr) &&
+            Enum.TryParse<ClaimType>(requiredForClaimStr, true, out var requiredClaim) &&
+            !snapshot.Claims.Contains(requiredClaim))
+        {
+            return new RuleEvaluationResult(CheckResult.Pass, "NOT_APPLICABLE", $"Claim {requiredClaim} is not declared on this product.");
+        }
+
+        var certTypes = new List<CertType>();
+        var singleCert = RuleConfigHelper.GetString(doc.RootElement, "certType");
+        if (!string.IsNullOrWhiteSpace(singleCert) && Enum.TryParse<CertType>(singleCert, true, out var parsedSingle))
+        {
+            certTypes.Add(parsedSingle);
+        }
+
+        foreach (var ctStr in RuleConfigHelper.GetStringArray(doc.RootElement, "certTypes"))
+        {
+            if (Enum.TryParse<CertType>(ctStr, true, out var parsed))
+            {
+                certTypes.Add(parsed);
+            }
+        }
+
+        if (certTypes.Count == 0)
         {
             return new RuleEvaluationResult(CheckResult.Fail, "INVALID_RULE_CONFIG", "RequiredCertificate rule missing valid certType.");
         }
@@ -124,13 +160,13 @@ public class RequiredCertificateEvaluator : IRuleEvaluator
         }
 
         var hasValidVerified = snapshot.Certificates.Any(c =>
-            c.CertType == certType &&
+            certTypes.Contains(c.CertType) &&
             c.VerificationStatus == VerificationStatus.Verified &&
             c.ExpiryDate > snapshot.EvaluatedAtUtc);
 
         return hasValidVerified
-            ? new RuleEvaluationResult(CheckResult.Pass, "REQUIRED_CERTIFICATE_PRESENT", $"Verified, unexpired {certType} certificate is linked.")
-            : new RuleEvaluationResult(CheckResult.Fail, "MISSING_REQUIRED_CERTIFICATE", $"A verified, non-expired {certType} certificate is required.");
+            ? new RuleEvaluationResult(CheckResult.Pass, "CERTIFICATE_FOUND", $"Verified certificate ({string.Join(", ", certTypes)}) is available.")
+            : new RuleEvaluationResult(CheckResult.Fail, "MISSING_REQUIRED_CERTIFICATE", $"A verified, non-expired certificate ({string.Join(", ", certTypes)}) is required.");
     }
 }
 
@@ -146,7 +182,9 @@ public class CertificateValidEvaluator : IRuleEvaluator
         }
 
         using var doc = RuleConfigHelper.Parse(rule.ConfigJson);
-        var warnDays = RuleConfigHelper.GetInt(doc.RootElement, "warnDaysBeforeExpiry", 30);
+        var warnDays = doc.RootElement.TryGetProperty("expiryWarningDays", out _)
+            ? RuleConfigHelper.GetInt(doc.RootElement, "expiryWarningDays", 30)
+            : RuleConfigHelper.GetInt(doc.RootElement, "warnDaysBeforeExpiry", 30);
 
         var expired = snapshot.Certificates.Where(c => c.ExpiryDate <= snapshot.EvaluatedAtUtc).ToList();
         if (expired.Count > 0)
@@ -177,31 +215,72 @@ public class ClaimNeedsEvidenceEvaluator : IRuleEvaluator
 {
     public string RuleType => "ClaimNeedsEvidence";
 
+    private static readonly IReadOnlyDictionary<ClaimType, CertType[]> ExpectedCertsByClaim =
+        new Dictionary<ClaimType, CertType[]>
+        {
+            [ClaimType.OrganicCotton] = [CertType.GOTS],
+            [ClaimType.RecycledContent] = [CertType.GRS],
+            [ClaimType.RestrictedSubstancesFree] = [CertType.OekoTex100, CertType.TestReport, CertType.ReachDeclaration],
+            [ClaimType.BetterCotton] = [CertType.BetterCotton],
+            [ClaimType.SocialCompliance] = [CertType.Amfori, CertType.Wrap, CertType.Iso9001]
+        };
+
     public RuleEvaluationResult Evaluate(ProductComplianceSnapshot snapshot, ComplianceRule rule)
     {
         using var doc = RuleConfigHelper.Parse(rule.ConfigJson);
         var claimStr = RuleConfigHelper.GetString(doc.RootElement, "claim");
         var certTypeStr = RuleConfigHelper.GetString(doc.RootElement, "certType");
 
-        if (!Enum.TryParse<ClaimType>(claimStr, true, out var claimType) ||
-            !Enum.TryParse<CertType>(certTypeStr, true, out var certType))
+        if (!string.IsNullOrWhiteSpace(claimStr) && !string.IsNullOrWhiteSpace(certTypeStr))
         {
-            return new RuleEvaluationResult(CheckResult.Fail, "INVALID_RULE_CONFIG", "ClaimNeedsEvidence rule requires valid claim and certType.");
+            if (!Enum.TryParse<ClaimType>(claimStr, true, out var claimType) ||
+                !Enum.TryParse<CertType>(certTypeStr, true, out var certType))
+            {
+                return new RuleEvaluationResult(CheckResult.Fail, "INVALID_RULE_CONFIG", "ClaimNeedsEvidence rule requires valid claim and certType.");
+            }
+
+            if (!snapshot.Claims.Contains(claimType))
+            {
+                return new RuleEvaluationResult(CheckResult.Pass, "CLAIM_NOT_DECLARED", $"Product does not declare claim {claimType}.");
+            }
+
+            var hasVerifiedCert = snapshot.Certificates.Any(c =>
+                c.CertType == certType &&
+                c.VerificationStatus == VerificationStatus.Verified &&
+                c.ExpiryDate > snapshot.EvaluatedAtUtc);
+
+            return hasVerifiedCert
+                ? new RuleEvaluationResult(CheckResult.Pass, "CLAIM_EVIDENCE_VERIFIED", $"Claim {claimType} is backed by verified {certType} evidence.")
+                : new RuleEvaluationResult(CheckResult.Fail, "CLAIM_MISSING_EVIDENCE", $"Claim {claimType} requires a verified, non-expired {certType} certificate.");
         }
 
-        if (!snapshot.Claims.Contains(claimType))
+        if (snapshot.Claims.Count == 0)
         {
-            return new RuleEvaluationResult(CheckResult.Pass, "CLAIM_NOT_DECLARED", $"Product does not declare claim {claimType}.");
+            return new RuleEvaluationResult(CheckResult.Pass, "NO_CLAIMS_DECLARED", "No claims declared on this product.");
         }
 
-        var hasVerifiedCert = snapshot.Certificates.Any(c =>
-            c.CertType == certType &&
-            c.VerificationStatus == VerificationStatus.Verified &&
-            c.ExpiryDate > snapshot.EvaluatedAtUtc);
+        var missingClaims = new List<string>();
+        foreach (var claim in snapshot.Claims)
+        {
+            if (!ExpectedCertsByClaim.TryGetValue(claim, out var allowedCerts))
+            {
+                continue;
+            }
 
-        return hasVerifiedCert
-            ? new RuleEvaluationResult(CheckResult.Pass, "CLAIM_EVIDENCE_VERIFIED", $"Claim {claimType} is backed by verified {certType} evidence.")
-            : new RuleEvaluationResult(CheckResult.Fail, "CLAIM_MISSING_EVIDENCE", $"Claim {claimType} requires a verified, non-expired {certType} certificate.");
+            var hasEvidence = snapshot.Certificates.Any(c =>
+                allowedCerts.Contains(c.CertType) &&
+                c.VerificationStatus == VerificationStatus.Verified &&
+                c.ExpiryDate > snapshot.EvaluatedAtUtc);
+
+            if (!hasEvidence)
+            {
+                missingClaims.Add($"{claim} (needs {string.Join(" or ", allowedCerts)})");
+            }
+        }
+
+        return missingClaims.Count == 0
+            ? new RuleEvaluationResult(CheckResult.Pass, "CLAIMS_SUPPORTED", "All product claims have verified supporting documents.")
+            : new RuleEvaluationResult(CheckResult.Fail, "EVIDENCE_NOT_VERIFIED", $"Missing verified evidence for: {string.Join("; ", missingClaims)}.");
     }
 }
 
@@ -223,7 +302,7 @@ public class SupplierVerifiedEvaluator : IRuleEvaluator
             .ToList();
 
         return unverified.Count == 0
-            ? new RuleEvaluationResult(CheckResult.Pass, "ALL_SUPPLIERS_VERIFIED", "All linked suppliers are verified organizations.")
+            ? new RuleEvaluationResult(CheckResult.Pass, "SUPPLIER_VERIFIED", "All listed suppliers are verified organizations.")
             : new RuleEvaluationResult(CheckResult.Fail, "UNVERIFIED_SUPPLIERS", $"Unverified supplier(s): {string.Join(", ", unverified)}.");
     }
 }
@@ -249,7 +328,7 @@ public class OriginDeclaredEvaluator : IRuleEvaluator
             .ToList();
 
         return missingOrigin.Count == 0
-            ? new RuleEvaluationResult(CheckResult.Pass, "ORIGINS_DECLARED", "Origin country is declared for all fibre and fabric materials.")
+            ? new RuleEvaluationResult(CheckResult.Pass, "ORIGIN_PRESENT", "Origin country is declared for all fibre and fabric materials.")
             : new RuleEvaluationResult(CheckResult.Fail, "ORIGIN_MISSING", $"Missing origin country for: {string.Join(", ", missingOrigin)}.");
     }
 }
@@ -290,6 +369,6 @@ public class TimelineConsistentEvaluator : IRuleEvaluator
                 "Dispatch event occurs earlier than FibreSourced event.");
         }
 
-        return new RuleEvaluationResult(CheckResult.Pass, "TIMELINE_CONSISTENT", "Supply-chain events and shipments are chronologically consistent.");
+        return new RuleEvaluationResult(CheckResult.Pass, "TIMELINE_VALID", "Production and shipment dates follow the correct order.");
     }
 }
