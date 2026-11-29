@@ -9,6 +9,17 @@ public static class DemoDataSeeder
 {
     private const string DemoPassword = "password123";
 
+    public static async Task SeedUsersOnlyAsync(UserManager<ApplicationUser> userManager)
+    {
+        await EnsureUserAsync(userManager, "admin@test.com", "Admin", "User", TracePassRoles.Administrator, null);
+        await EnsureUserAsync(userManager, "manufacturer@test.com", "Ahmad", "Shah", TracePassRoles.Manufacturer, null);
+        await EnsureUserAsync(userManager, "supplier@test.com", "Bilal", "Tariq", TracePassRoles.Supplier, null);
+        await EnsureUserAsync(userManager, "dyesupplier@test.com", "Sana", "Mirza", TracePassRoles.Supplier, null);
+        await EnsureUserAsync(userManager, "auditor@test.com", "Fatima", "Khan", TracePassRoles.Auditor, null);
+        await EnsureUserAsync(userManager, "distributor@test.com", "Lukas", "Weber", TracePassRoles.Distributor, null);
+        await EnsureUserAsync(userManager, "buyer@test.com", "Elena", "Richter", TracePassRoles.Buyer, null);
+    }
+
     public static async Task SeedAsync(
         ApplicationDbContext dbContext,
         UserManager<ApplicationUser> userManager)
