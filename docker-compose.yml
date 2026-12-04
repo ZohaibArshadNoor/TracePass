@@ -12,5 +12,20 @@ services:
     volumes:
       - tracepass_postgres_data:/var/lib/postgresql/data
 
+  ai:
+    build:
+      context: ./ai-service
+    container_name: tracepass-ai
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_KEY: ${AI_SERVICE_KEY:-dev-ai-service-key-change-me}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      LLM_MODEL: ${LLM_MODEL:-llama-3.3-70b-versatile}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      ENVIRONMENT: development
+    ports:
+      - "8000:8000"
+
 volumes:
   tracepass_postgres_data:
