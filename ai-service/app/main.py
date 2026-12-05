@@ -1,6 +1,7 @@
 from fastapi import Depends, FastAPI
 from app.core.auth import verify_service_key
 from app.core.config import get_settings
+from app.routers import extraction
 
 settings = get_settings()
 
@@ -10,6 +11,8 @@ app = FastAPI(
     description="Stateless AI helper service for TracePass (OCR extraction, explanations, risk scoring, intake agent).",
 )
 
+app.include_router(extraction.router)
+
 
 @app.get("/health", tags=["Health"])
 def health_check() -> dict[str, str]:
@@ -17,6 +20,7 @@ def health_check() -> dict[str, str]:
         "status": "ok",
         "service": settings.app_name,
         "environment": settings.environment,
+        "llm_provider": settings.llm_provider,
     }
 
 
