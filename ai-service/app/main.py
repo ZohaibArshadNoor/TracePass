@@ -1,7 +1,7 @@
 from fastapi import Depends, FastAPI
 from app.core.auth import verify_service_key
 from app.core.config import get_settings
-from app.routers import extraction
+from app.routers import explain, extraction
 
 settings = get_settings()
 
@@ -12,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(extraction.router)
+app.include_router(explain.router)
 
 
 @app.get("/health", tags=["Health"])
