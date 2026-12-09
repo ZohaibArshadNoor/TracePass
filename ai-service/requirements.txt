@@ -10,3 +10,6 @@ pytesseract>=0.3.13
 pdf2image>=1.17.0
 Pillow>=11.0.0
 fpdf2>=2.8.0
+scikit-learn>=1.6.0
+pandas>=2.2.0
+joblib>=1.4.0
